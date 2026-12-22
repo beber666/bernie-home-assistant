@@ -1,0 +1,164 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Bernie Link",
+        "description": "Bernie Linkが動作しているコンピュータのアドレス（例：bernie-link.localまたは192.168.1.50）。",
+        "data": {
+          "host": "ホスト",
+          "port": "ポート"
+        }
+      },
+      "pair": {
+        "title": "{name}のペアリングコード",
+        "description": "{name}（{host}）のペアリングコードを入力してください。8文字で、0、O、1、I、Lは使われません。Linux、Raspberry Pi：ボードで`sudo bernie-hub --code`を実行します。Windows：Bernie Linkのウインドウに表示されます。レーザーを共有しているMac：設定 › 自動化 › レーザーの共有。デスクトップアプリ：レーザーパネル › 接続。間違ったコードが8回続くと、Bernie Linkは新しいコードに切り替えます。",
+        "data": {
+          "code": "ペアリングコード"
+        }
+      },
+      "reauth_confirm": {
+        "title": "新しいペアリングコード",
+        "description": "{name}がペアリングコードを拒否しました。Bernie Linkは、間違ったコードが8回続いたとき、または要求されたときに、新しいコードに切り替えます。新しいコードを入力するまで、Home AssistantはBernie Linkに問い合わせません。",
+        "data": {
+          "code": "ペアリングコード"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "このアドレスのBernie Linkが応答しません。",
+      "not_bernie_link": "このアドレスで機器が応答していますが、Bernie Linkではありません。",
+      "invalid_code": "ペアリングコードが違います。",
+      "unknown": "Bernie Linkから予期しない応答がありました。"
+    },
+    "abort": {
+      "already_configured": "このBernie Linkはすでに設定されています。",
+      "cannot_connect": "Bernie Linkが応答しません。",
+      "reauth_successful": "新しいペアリングコードを保存しました。"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "レーザー接続"
+      },
+      "job_running": {
+        "name": "ジョブ実行中"
+      },
+      "firing": {
+        "name": "レーザー照射"
+      },
+      "door": {
+        "name": "カバー"
+      },
+      "alarm": {
+        "name": "アラーム"
+      }
+    },
+    "button": {
+      "pause": {
+        "name": "一時停止"
+      },
+      "resume": {
+        "name": "再開"
+      },
+      "stop": {
+        "name": "停止"
+      },
+      "home": {
+        "name": "原点復帰"
+      },
+      "unlock": {
+        "name": "ロック解除"
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "カメラ"
+      }
+    },
+    "sensor": {
+      "laser_state": {
+        "name": "レーザーの状態",
+        "state": {
+          "disconnected": "未接続",
+          "unknown": "不明",
+          "idle": "待機中",
+          "run": "動作中",
+          "hold": "一時停止中",
+          "jog": "移動中",
+          "alarm": "アラーム",
+          "door": "カバーが開いています",
+          "check": "チェックモード",
+          "home": "原点復帰中",
+          "sleep": "スリープ中"
+        }
+      },
+      "progress": {
+        "name": "進行状況"
+      },
+      "job": {
+        "name": "ジョブ"
+      },
+      "remaining_time": {
+        "name": "残り時間"
+      },
+      "queue": {
+        "name": "待機中のジョブ"
+      },
+      "last_job": {
+        "name": "前回のジョブ",
+        "state": {
+          "completed": "完了",
+          "interrupted": "中断"
+        }
+      },
+      "last_alarm": {
+        "name": "前回のアラーム"
+      },
+      "laser_hours": {
+        "name": "照射時間"
+      },
+      "work_hours": {
+        "name": "作業時間"
+      },
+      "maintenance": {
+        "name": "必要なメンテナンス"
+      },
+      "version": {
+        "name": "Bernie Linkのバージョン"
+      },
+      "firmware": {
+        "name": "ファームウェア"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Bernie Linkがペアリングコードを拒否しました。新しいコードを入力してください。"
+    },
+    "cannot_connect": {
+      "message": "Bernie Linkが応答しません：{error}"
+    },
+    "command_refused": {
+      "message": "Bernie Linkが拒否しました：{error}"
+    }
+  },
+  "issues": {
+    "confirm_resume": {
+      "title": "{name}のジョブを再開しますか？",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "{name}のジョブを再開",
+            "description": "レーザーが再び照射されます。先にマシンを確認してください。カバーが閉まっていること、動作の妨げになるものがないこと、誰かが見張っていることが必要です。この要求は2分で無効になります。"
+          }
+        },
+        "abort": {
+          "expired": "再開の要求はもう待機していません（2分が経過したか、ジョブが停止されました）。",
+          "refused": "Bernie Linkが拒否しました：{error}"
+        }
+      }
+    }
+  }
+}

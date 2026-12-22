@@ -1,0 +1,164 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Bernie Link",
+        "description": "Adres komputera, na którym działa Bernie Link (na przykład bernie-link.local lub 192.168.1.50).",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        }
+      },
+      "pair": {
+        "title": "Kod parowania {name}",
+        "description": "Wpisz kod parowania {name} ({host}): 8 znaków, bez 0, O, 1, I ani L. Linux, Raspberry Pi: uruchom na płytce `sudo bernie-hub --code`. Windows: w oknie Bernie Link. Mac udostępniający laser: Ustawienia › Automatyzacja › Udostępnianie lasera. Aplikacja na komputer: panel Laser › Połączenie. Po 8 błędnych kodach z rzędu Bernie Link wybiera nowy.",
+        "data": {
+          "code": "Kod parowania"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nowy kod parowania",
+        "description": "{name} odrzucił kod parowania: Bernie Link wybiera nowy po 8 błędnych kodach z rzędu lub na żądanie. Home Assistant nie odpytuje Bernie Link, dopóki nie wpiszesz nowego kodu.",
+        "data": {
+          "code": "Kod parowania"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Bernie Link nie odpowiada pod tym adresem.",
+      "not_bernie_link": "Pod tym adresem odpowiada urządzenie, ale nie jest to Bernie Link.",
+      "invalid_code": "Błędny kod parowania.",
+      "unknown": "Nieoczekiwana odpowiedź Bernie Link."
+    },
+    "abort": {
+      "already_configured": "Ten Bernie Link jest już skonfigurowany.",
+      "cannot_connect": "Bernie Link nie odpowiada.",
+      "reauth_successful": "Nowy kod parowania został zapisany."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Laser połączony"
+      },
+      "job_running": {
+        "name": "Zadanie w toku"
+      },
+      "firing": {
+        "name": "Laser włączony"
+      },
+      "door": {
+        "name": "Pokrywa"
+      },
+      "alarm": {
+        "name": "Alarm"
+      }
+    },
+    "button": {
+      "pause": {
+        "name": "Pauza"
+      },
+      "resume": {
+        "name": "Wznów"
+      },
+      "stop": {
+        "name": "Zatrzymaj"
+      },
+      "home": {
+        "name": "Bazowanie"
+      },
+      "unlock": {
+        "name": "Odblokuj"
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Kamera"
+      }
+    },
+    "sensor": {
+      "laser_state": {
+        "name": "Stan lasera",
+        "state": {
+          "disconnected": "Rozłączono",
+          "unknown": "Nieznany",
+          "idle": "Bezczynny",
+          "run": "Pracuje",
+          "hold": "Wstrzymano",
+          "jog": "Przemieszczanie",
+          "alarm": "Alarm",
+          "door": "Pokrywa otwarta",
+          "check": "Tryb sprawdzania",
+          "home": "Bazowanie",
+          "sleep": "Uśpiony"
+        }
+      },
+      "progress": {
+        "name": "Postęp"
+      },
+      "job": {
+        "name": "Zadanie"
+      },
+      "remaining_time": {
+        "name": "Pozostały czas"
+      },
+      "queue": {
+        "name": "Zadania oczekujące"
+      },
+      "last_job": {
+        "name": "Ostatnie zadanie",
+        "state": {
+          "completed": "Zakończone",
+          "interrupted": "Przerwane"
+        }
+      },
+      "last_alarm": {
+        "name": "Ostatni alarm"
+      },
+      "laser_hours": {
+        "name": "Godziny emisji lasera"
+      },
+      "work_hours": {
+        "name": "Godziny pracy"
+      },
+      "maintenance": {
+        "name": "Konserwacja do wykonania"
+      },
+      "version": {
+        "name": "Wersja Bernie Link"
+      },
+      "firmware": {
+        "name": "Firmware"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Bernie Link odrzucił kod parowania: wpisz nowy."
+    },
+    "cannot_connect": {
+      "message": "Bernie Link nie odpowiada: {error}"
+    },
+    "command_refused": {
+      "message": "Odrzucone przez Bernie Link: {error}"
+    }
+  },
+  "issues": {
+    "confirm_resume": {
+      "title": "Wznowić zadanie na {name}?",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Wznów zadanie na {name}",
+            "description": "Laser znowu zacznie emitować wiązkę. Najpierw sprawdź maszynę: pokrywa zamknięta, nic na drodze głowicy, ktoś pilnuje. Żądanie wygasa po 2 minutach."
+          }
+        },
+        "abort": {
+          "expired": "Żądanie wznowienia już nie czeka (wygasło po 2 minutach albo zadanie zatrzymano).",
+          "refused": "Odrzucone przez Bernie Link: {error}"
+        }
+      }
+    }
+  }
+}

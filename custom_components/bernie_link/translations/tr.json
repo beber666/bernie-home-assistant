@@ -1,0 +1,164 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Bernie Link",
+        "description": "Bernie Link'in çalıştığı bilgisayarın adresi (örneğin bernie-link.local veya 192.168.1.50).",
+        "data": {
+          "host": "Sunucu",
+          "port": "Port"
+        }
+      },
+      "pair": {
+        "title": "{name} eşleme kodu",
+        "description": "{name} ({host}) eşleme kodunu girin: 8 karakter; 0, O, 1, I ve L kullanılmaz. Linux, Raspberry Pi: kartta `sudo bernie-hub --code` komutunu çalıştırın. Windows: Bernie Link penceresinde. Lazerini paylaşan Mac: Ayarlar › Otomasyon › Lazer Paylaşımı. Masaüstü uygulaması: Lazer paneli › Bağlantı. Art arda 8 yanlış koddan sonra Bernie Link yeni bir kod seçer.",
+        "data": {
+          "code": "Eşleme kodu"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Yeni eşleme kodu",
+        "description": "{name} eşleme kodunu reddetti: Bernie Link, art arda 8 yanlış koddan sonra veya istendiğinde yeni bir kod seçer. Yeni kodu girene kadar Home Assistant, Bernie Link'i sorgulamaz.",
+        "data": {
+          "code": "Eşleme kodu"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Bernie Link bu adreste yanıt vermiyor.",
+      "not_bernie_link": "Bu adreste bir aygıt yanıt veriyor ama bu Bernie Link değil.",
+      "invalid_code": "Eşleme kodu yanlış.",
+      "unknown": "Bernie Link'ten beklenmeyen yanıt."
+    },
+    "abort": {
+      "already_configured": "Bu Bernie Link zaten yapılandırılmış.",
+      "cannot_connect": "Bernie Link yanıt vermiyor.",
+      "reauth_successful": "Yeni eşleme kodu kaydedildi."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Lazer bağlı"
+      },
+      "job_running": {
+        "name": "İş sürüyor"
+      },
+      "firing": {
+        "name": "Lazer açık"
+      },
+      "door": {
+        "name": "Kapak"
+      },
+      "alarm": {
+        "name": "Alarm"
+      }
+    },
+    "button": {
+      "pause": {
+        "name": "Duraklat"
+      },
+      "resume": {
+        "name": "Sürdür"
+      },
+      "stop": {
+        "name": "Durdur"
+      },
+      "home": {
+        "name": "Ana Konuma Git"
+      },
+      "unlock": {
+        "name": "Kilidi Aç"
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Kamera"
+      }
+    },
+    "sensor": {
+      "laser_state": {
+        "name": "Lazerin durumu",
+        "state": {
+          "disconnected": "Bağlı değil",
+          "unknown": "Bilinmiyor",
+          "idle": "Boşta",
+          "run": "Çalışıyor",
+          "hold": "Duraklatıldı",
+          "jog": "Hareket ediyor",
+          "alarm": "Alarm",
+          "door": "Kapak açık",
+          "check": "Denetim modu",
+          "home": "Ana konuma gidiyor",
+          "sleep": "Uykuda"
+        }
+      },
+      "progress": {
+        "name": "İlerleme"
+      },
+      "job": {
+        "name": "İş"
+      },
+      "remaining_time": {
+        "name": "Kalan süre"
+      },
+      "queue": {
+        "name": "Bekleyen işler"
+      },
+      "last_job": {
+        "name": "Son iş",
+        "state": {
+          "completed": "Tamamlandı",
+          "interrupted": "Yarıda kesildi"
+        }
+      },
+      "last_alarm": {
+        "name": "Son alarm"
+      },
+      "laser_hours": {
+        "name": "Ateşleme saati"
+      },
+      "work_hours": {
+        "name": "Çalışma saati"
+      },
+      "maintenance": {
+        "name": "Yapılacak bakım"
+      },
+      "version": {
+        "name": "Bernie Link sürümü"
+      },
+      "firmware": {
+        "name": "Firmware"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Bernie Link eşleme kodunu reddetti: yeni kodu girin."
+    },
+    "cannot_connect": {
+      "message": "Bernie Link yanıt vermiyor: {error}"
+    },
+    "command_refused": {
+      "message": "Bernie Link reddetti: {error}"
+    }
+  },
+  "issues": {
+    "confirm_resume": {
+      "title": "{name} üzerindeki iş sürdürülsün mü?",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "{name} üzerindeki işi sürdür",
+            "description": "Lazer yeniden ateşlenecek. Önce makineyi kontrol edin: kapak kapalı, yol üzerinde bir şey yok, başında biri var. İstek 2 dakika sonra geçersiz olur."
+          }
+        },
+        "abort": {
+          "expired": "Sürdürme isteği artık beklemiyor (2 dakika sonra süresi doldu veya iş durduruldu).",
+          "refused": "Bernie Link reddetti: {error}"
+        }
+      }
+    }
+  }
+}

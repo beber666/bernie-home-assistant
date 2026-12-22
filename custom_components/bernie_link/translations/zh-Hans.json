@@ -1,0 +1,164 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Bernie Link",
+        "description": "运行 Bernie Link 的电脑的地址（例如 bernie-link.local 或 192.168.1.50）。",
+        "data": {
+          "host": "主机",
+          "port": "端口"
+        }
+      },
+      "pair": {
+        "title": "{name} 的配对码",
+        "description": "请输入 {name}（{host}）的配对码：8 个字符，不含 0、O、1、I 和 L。Linux、Raspberry Pi：在板卡上运行 `sudo bernie-hub --code`。Windows：见 Bernie Link 窗口。共享激光器的 Mac：设置 › 自动化 › 激光器共享。桌面应用：激光面板 › 连接。连续输错 8 次后，Bernie Link 会更换配对码。",
+        "data": {
+          "code": "配对码"
+        }
+      },
+      "reauth_confirm": {
+        "title": "新的配对码",
+        "description": "{name} 拒绝了配对码：连续输错 8 次或应要求时，Bernie Link 会更换配对码。在你输入新配对码之前，Home Assistant 不再查询 Bernie Link。",
+        "data": {
+          "code": "配对码"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Bernie Link 在此地址没有响应。",
+      "not_bernie_link": "此地址有设备响应，但不是 Bernie Link。",
+      "invalid_code": "配对码错误。",
+      "unknown": "Bernie Link 返回了意外的响应。"
+    },
+    "abort": {
+      "already_configured": "此 Bernie Link 已配置。",
+      "cannot_connect": "Bernie Link 没有响应。",
+      "reauth_successful": "新的配对码已保存。"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "激光器已连接"
+      },
+      "job_running": {
+        "name": "作业进行中"
+      },
+      "firing": {
+        "name": "激光开启"
+      },
+      "door": {
+        "name": "防护盖"
+      },
+      "alarm": {
+        "name": "报警"
+      }
+    },
+    "button": {
+      "pause": {
+        "name": "暂停"
+      },
+      "resume": {
+        "name": "继续"
+      },
+      "stop": {
+        "name": "停止"
+      },
+      "home": {
+        "name": "回原点"
+      },
+      "unlock": {
+        "name": "解锁"
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "摄像头"
+      }
+    },
+    "sensor": {
+      "laser_state": {
+        "name": "激光器状态",
+        "state": {
+          "disconnected": "未连接",
+          "unknown": "未知",
+          "idle": "空闲",
+          "run": "运行中",
+          "hold": "已暂停",
+          "jog": "移动中",
+          "alarm": "报警",
+          "door": "防护盖打开",
+          "check": "检查模式",
+          "home": "正在回原点",
+          "sleep": "休眠"
+        }
+      },
+      "progress": {
+        "name": "进度"
+      },
+      "job": {
+        "name": "作业"
+      },
+      "remaining_time": {
+        "name": "剩余时间"
+      },
+      "queue": {
+        "name": "等待中的作业"
+      },
+      "last_job": {
+        "name": "上一个作业",
+        "state": {
+          "completed": "已完成",
+          "interrupted": "已中断"
+        }
+      },
+      "last_alarm": {
+        "name": "上一次报警"
+      },
+      "laser_hours": {
+        "name": "出光时长"
+      },
+      "work_hours": {
+        "name": "工作时长"
+      },
+      "maintenance": {
+        "name": "待进行的维护"
+      },
+      "version": {
+        "name": "Bernie Link 版本"
+      },
+      "firmware": {
+        "name": "固件"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Bernie Link 拒绝了配对码：请输入新的配对码。"
+    },
+    "cannot_connect": {
+      "message": "Bernie Link 没有响应：{error}"
+    },
+    "command_refused": {
+      "message": "被 Bernie Link 拒绝：{error}"
+    }
+  },
+  "issues": {
+    "confirm_resume": {
+      "title": "继续 {name} 上的作业？",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "继续 {name} 上的作业",
+            "description": "激光将再次出光。请先检查机器：防护盖已关闭，路径上没有障碍物，有人看管。该请求 2 分钟后失效。"
+          }
+        },
+        "abort": {
+          "expired": "继续作业的请求已不再等待（2 分钟后已失效，或作业已停止）。",
+          "refused": "被 Bernie Link 拒绝：{error}"
+        }
+      }
+    }
+  }
+}

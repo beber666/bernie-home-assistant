@@ -1,0 +1,164 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Bernie Link",
+        "description": "Adres van de computer waarop Bernie Link draait (bijvoorbeeld bernie-link.local of 192.168.1.50).",
+        "data": {
+          "host": "Host",
+          "port": "Poort"
+        }
+      },
+      "pair": {
+        "title": "Koppelcode van {name}",
+        "description": "Voer de koppelcode van {name} ({host}) in: 8 tekens, zonder 0, O, 1, I en L. Linux, Raspberry Pi: voer `sudo bernie-hub --code` uit op het bordje. Windows: in het venster van Bernie Link. Mac die zijn laser deelt: Instellingen › Automatisering › Laser delen. Desktop-app: paneel Laser › Verbinding. Na 8 foute codes op rij kiest Bernie Link een nieuwe.",
+        "data": {
+          "code": "Koppelcode"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nieuwe koppelcode",
+        "description": "{name} heeft de koppelcode geweigerd: Bernie Link kiest een nieuwe na 8 foute codes op rij, of op verzoek. Home Assistant vraagt Bernie Link niets meer tot je de nieuwe code invoert.",
+        "data": {
+          "code": "Koppelcode"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Bernie Link antwoordt niet op dit adres.",
+      "not_bernie_link": "Er antwoordt een apparaat op dit adres, maar het is niet Bernie Link.",
+      "invalid_code": "Onjuiste koppelcode.",
+      "unknown": "Onverwacht antwoord van Bernie Link."
+    },
+    "abort": {
+      "already_configured": "Deze Bernie Link is al ingesteld.",
+      "cannot_connect": "Bernie Link antwoordt niet.",
+      "reauth_successful": "De nieuwe koppelcode is bewaard."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Laser verbonden"
+      },
+      "job_running": {
+        "name": "Taak bezig"
+      },
+      "firing": {
+        "name": "Laser aan"
+      },
+      "door": {
+        "name": "Deksel"
+      },
+      "alarm": {
+        "name": "Alarm"
+      }
+    },
+    "button": {
+      "pause": {
+        "name": "Pauze"
+      },
+      "resume": {
+        "name": "Hervatten"
+      },
+      "stop": {
+        "name": "Stoppen"
+      },
+      "home": {
+        "name": "Homen"
+      },
+      "unlock": {
+        "name": "Ontgrendelen"
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Camera"
+      }
+    },
+    "sensor": {
+      "laser_state": {
+        "name": "Status van de laser",
+        "state": {
+          "disconnected": "Niet verbonden",
+          "unknown": "Onbekend",
+          "idle": "Inactief",
+          "run": "Bezig",
+          "hold": "Gepauzeerd",
+          "jog": "In beweging",
+          "alarm": "Alarm",
+          "door": "Deksel open",
+          "check": "Controlemodus",
+          "home": "Homen",
+          "sleep": "Slaapstand"
+        }
+      },
+      "progress": {
+        "name": "Voortgang"
+      },
+      "job": {
+        "name": "Taak"
+      },
+      "remaining_time": {
+        "name": "Resterende tijd"
+      },
+      "queue": {
+        "name": "Taken in de wachtrij"
+      },
+      "last_job": {
+        "name": "Laatste taak",
+        "state": {
+          "completed": "Voltooid",
+          "interrupted": "Onderbroken"
+        }
+      },
+      "last_alarm": {
+        "name": "Laatste alarm"
+      },
+      "laser_hours": {
+        "name": "Laseruren"
+      },
+      "work_hours": {
+        "name": "Bedrijfsuren"
+      },
+      "maintenance": {
+        "name": "Onderhoud nodig"
+      },
+      "version": {
+        "name": "Versie van Bernie Link"
+      },
+      "firmware": {
+        "name": "Firmware"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Bernie Link heeft de koppelcode geweigerd: voer de nieuwe in."
+    },
+    "cannot_connect": {
+      "message": "Bernie Link antwoordt niet: {error}"
+    },
+    "command_refused": {
+      "message": "Geweigerd door Bernie Link: {error}"
+    }
+  },
+  "issues": {
+    "confirm_resume": {
+      "title": "Taak hervatten op {name}?",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Taak hervatten op {name}",
+            "description": "De laser gaat weer vuren. Controleer eerst de machine: deksel dicht, niets in de weg, iemand die toezicht houdt. Het verzoek verloopt na 2 minuten."
+          }
+        },
+        "abort": {
+          "expired": "Het verzoek om te hervatten staat niet meer open (verlopen na 2 minuten, of taak gestopt).",
+          "refused": "Geweigerd door Bernie Link: {error}"
+        }
+      }
+    }
+  }
+}
