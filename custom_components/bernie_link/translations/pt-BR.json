@@ -1,0 +1,164 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Bernie Link",
+        "description": "Endereço do computador em que o Bernie Link está instalado (por exemplo, bernie-link.local ou 192.168.1.50).",
+        "data": {
+          "host": "Host",
+          "port": "Porta"
+        }
+      },
+      "pair": {
+        "title": "Código de emparelhamento de {name}",
+        "description": "Digite o código de emparelhamento de {name} ({host}): 8 caracteres, sem 0, O, 1, I nem L. Linux, Raspberry Pi: execute `sudo bernie-hub --code` na placa. Windows: na janela do Bernie Link. Mac que compartilha o laser: Ajustes › Automação › Compartilhamento do laser. Aplicativo para computador: painel Laser › Conexão. Após 8 códigos errados seguidos, o Bernie Link gera outro.",
+        "data": {
+          "code": "Código de emparelhamento"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Novo código de emparelhamento",
+        "description": "{name} recusou o código de emparelhamento: o Bernie Link gera outro após 8 códigos errados seguidos ou quando solicitado. O Home Assistant deixa de consultar o Bernie Link até você digitar o novo código.",
+        "data": {
+          "code": "Código de emparelhamento"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "O Bernie Link não responde neste endereço.",
+      "not_bernie_link": "Um dispositivo responde neste endereço, mas não é o Bernie Link.",
+      "invalid_code": "Código de emparelhamento incorreto.",
+      "unknown": "Resposta inesperada do Bernie Link."
+    },
+    "abort": {
+      "already_configured": "Este Bernie Link já está configurado.",
+      "cannot_connect": "O Bernie Link não responde.",
+      "reauth_successful": "O novo código de emparelhamento foi salvo."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Laser conectado"
+      },
+      "job_running": {
+        "name": "Trabalho em andamento"
+      },
+      "firing": {
+        "name": "Laser aceso"
+      },
+      "door": {
+        "name": "Tampa"
+      },
+      "alarm": {
+        "name": "Alarme"
+      }
+    },
+    "button": {
+      "pause": {
+        "name": "Pausa"
+      },
+      "resume": {
+        "name": "Retomar"
+      },
+      "stop": {
+        "name": "Parar"
+      },
+      "home": {
+        "name": "Ir para a origem"
+      },
+      "unlock": {
+        "name": "Desbloquear"
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Câmera"
+      }
+    },
+    "sensor": {
+      "laser_state": {
+        "name": "Estado do laser",
+        "state": {
+          "disconnected": "Desconectado",
+          "unknown": "Desconhecido",
+          "idle": "Em repouso",
+          "run": "Em funcionamento",
+          "hold": "Em pausa",
+          "jog": "Em deslocamento",
+          "alarm": "Alarme",
+          "door": "Tampa aberta",
+          "check": "Modo de verificação",
+          "home": "Indo para a origem",
+          "sleep": "Em suspensão"
+        }
+      },
+      "progress": {
+        "name": "Progresso"
+      },
+      "job": {
+        "name": "Trabalho"
+      },
+      "remaining_time": {
+        "name": "Tempo restante"
+      },
+      "queue": {
+        "name": "Trabalhos em espera"
+      },
+      "last_job": {
+        "name": "Último trabalho",
+        "state": {
+          "completed": "Concluído",
+          "interrupted": "Interrompido"
+        }
+      },
+      "last_alarm": {
+        "name": "Último alarme"
+      },
+      "laser_hours": {
+        "name": "Horas de disparo"
+      },
+      "work_hours": {
+        "name": "Horas de trabalho"
+      },
+      "maintenance": {
+        "name": "Manutenção pendente"
+      },
+      "version": {
+        "name": "Versão do Bernie Link"
+      },
+      "firmware": {
+        "name": "Firmware"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "O Bernie Link recusou o código de emparelhamento: digite o novo."
+    },
+    "cannot_connect": {
+      "message": "O Bernie Link não responde: {error}"
+    },
+    "command_refused": {
+      "message": "Recusado pelo Bernie Link: {error}"
+    }
+  },
+  "issues": {
+    "confirm_resume": {
+      "title": "Retomar o trabalho em {name}?",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Retomar o trabalho em {name}",
+            "description": "O laser vai disparar novamente. Verifique antes a máquina: tampa fechada, nada no caminho, alguém supervisionando. A solicitação expira após 2 minutos."
+          }
+        },
+        "abort": {
+          "expired": "A solicitação de retomada não está mais em espera (expirou após 2 minutos ou o trabalho foi parado).",
+          "refused": "Recusado pelo Bernie Link: {error}"
+        }
+      }
+    }
+  }
+}
