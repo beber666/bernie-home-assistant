@@ -1,0 +1,164 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Bernie Link",
+        "description": "Adresse des Computers, auf dem Bernie Link läuft (zum Beispiel bernie-link.local oder 192.168.1.50).",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        }
+      },
+      "pair": {
+        "title": "Kopplungscode von {name}",
+        "description": "Geben Sie den Kopplungscode von {name} ({host}) ein: 8 Zeichen, ohne 0, O, 1, I und L. Linux, Raspberry Pi: Führen Sie `sudo bernie-hub --code` auf der Platine aus. Windows: im Fenster von Bernie Link. Mac, der seinen Laser freigibt: Einstellungen › Automatisierung › Laserfreigabe. Desktop-App: Laser-Bereich › Verbindung. Nach 8 falschen Codes in Folge wählt Bernie Link einen neuen.",
+        "data": {
+          "code": "Kopplungscode"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neuer Kopplungscode",
+        "description": "{name} hat den Kopplungscode abgelehnt: Bernie Link wählt nach 8 falschen Codes in Folge oder auf Anfrage einen neuen. Home Assistant fragt Bernie Link erst wieder ab, wenn Sie den neuen Code eingegeben haben.",
+        "data": {
+          "code": "Kopplungscode"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Bernie Link antwortet unter dieser Adresse nicht.",
+      "not_bernie_link": "Unter dieser Adresse antwortet ein Gerät, aber es ist nicht Bernie Link.",
+      "invalid_code": "Falscher Kopplungscode.",
+      "unknown": "Unerwartete Antwort von Bernie Link."
+    },
+    "abort": {
+      "already_configured": "Dieser Bernie Link ist bereits eingerichtet.",
+      "cannot_connect": "Bernie Link antwortet nicht.",
+      "reauth_successful": "Der neue Kopplungscode ist gespeichert."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Laser verbunden"
+      },
+      "job_running": {
+        "name": "Auftrag läuft"
+      },
+      "firing": {
+        "name": "Laser an"
+      },
+      "door": {
+        "name": "Deckel"
+      },
+      "alarm": {
+        "name": "Alarm"
+      }
+    },
+    "button": {
+      "pause": {
+        "name": "Pause"
+      },
+      "resume": {
+        "name": "Fortsetzen"
+      },
+      "stop": {
+        "name": "Stoppen"
+      },
+      "home": {
+        "name": "Referenzfahrt"
+      },
+      "unlock": {
+        "name": "Entsperren"
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Kamera"
+      }
+    },
+    "sensor": {
+      "laser_state": {
+        "name": "Laserzustand",
+        "state": {
+          "disconnected": "Getrennt",
+          "unknown": "Unbekannt",
+          "idle": "Bereit",
+          "run": "Läuft",
+          "hold": "Pausiert",
+          "jog": "In Bewegung",
+          "alarm": "Alarm",
+          "door": "Deckel offen",
+          "check": "Prüfmodus",
+          "home": "Referenzfahrt",
+          "sleep": "Ruhezustand"
+        }
+      },
+      "progress": {
+        "name": "Fortschritt"
+      },
+      "job": {
+        "name": "Auftrag"
+      },
+      "remaining_time": {
+        "name": "Restzeit"
+      },
+      "queue": {
+        "name": "Wartende Aufträge"
+      },
+      "last_job": {
+        "name": "Letzter Auftrag",
+        "state": {
+          "completed": "Abgeschlossen",
+          "interrupted": "Unterbrochen"
+        }
+      },
+      "last_alarm": {
+        "name": "Letzter Alarm"
+      },
+      "laser_hours": {
+        "name": "Laserstunden"
+      },
+      "work_hours": {
+        "name": "Arbeitsstunden"
+      },
+      "maintenance": {
+        "name": "Fällige Wartung"
+      },
+      "version": {
+        "name": "Version von Bernie Link"
+      },
+      "firmware": {
+        "name": "Firmware"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Bernie Link hat den Kopplungscode abgelehnt: Geben Sie den neuen ein."
+    },
+    "cannot_connect": {
+      "message": "Bernie Link antwortet nicht: {error}"
+    },
+    "command_refused": {
+      "message": "Von Bernie Link abgelehnt: {error}"
+    }
+  },
+  "issues": {
+    "confirm_resume": {
+      "title": "Auftrag auf {name} fortsetzen?",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Auftrag auf {name} fortsetzen",
+            "description": "Der Laser feuert wieder. Prüfen Sie zuerst die Maschine: Deckel geschlossen, nichts im Weg, jemand beaufsichtigt sie. Die Anfrage läuft nach 2 Minuten ab."
+          }
+        },
+        "abort": {
+          "expired": "Die Anfrage zum Fortsetzen wartet nicht mehr (nach 2 Minuten abgelaufen, oder Auftrag gestoppt).",
+          "refused": "Von Bernie Link abgelehnt: {error}"
+        }
+      }
+    }
+  }
+}

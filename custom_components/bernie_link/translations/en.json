@@ -1,0 +1,164 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Bernie Link",
+        "description": "Address of the computer running Bernie Link (for example bernie-link.local or 192.168.1.50).",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        }
+      },
+      "pair": {
+        "title": "Pairing code of {name}",
+        "description": "Type the pairing code of {name} ({host}): 8 characters, without 0, O, 1, I or L. Linux, Raspberry Pi: run `sudo bernie-hub --code` on the board. Windows: in the Bernie Link window. Mac sharing its laser: Settings › Automation › Laser Sharing. Desktop app: Laser panel › Connection. After 8 wrong codes in a row, Bernie Link draws a new one.",
+        "data": {
+          "code": "Pairing code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New pairing code",
+        "description": "{name} refused the pairing code: Bernie Link draws a new one after 8 wrong codes in a row, or when you ask for one. Home Assistant stopped asking until you type the new code.",
+        "data": {
+          "code": "Pairing code"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Bernie Link does not answer at this address.",
+      "not_bernie_link": "Something answered at this address, but it is not Bernie Link.",
+      "invalid_code": "Wrong pairing code.",
+      "unknown": "Unexpected answer from Bernie Link."
+    },
+    "abort": {
+      "already_configured": "This Bernie Link is already set up.",
+      "cannot_connect": "Bernie Link does not answer.",
+      "reauth_successful": "The new pairing code is saved."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Laser connected"
+      },
+      "job_running": {
+        "name": "Job running"
+      },
+      "firing": {
+        "name": "Laser firing"
+      },
+      "door": {
+        "name": "Door"
+      },
+      "alarm": {
+        "name": "Alarm"
+      }
+    },
+    "button": {
+      "pause": {
+        "name": "Pause"
+      },
+      "resume": {
+        "name": "Resume"
+      },
+      "stop": {
+        "name": "Stop"
+      },
+      "home": {
+        "name": "Home"
+      },
+      "unlock": {
+        "name": "Unlock"
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Camera"
+      }
+    },
+    "sensor": {
+      "laser_state": {
+        "name": "Laser state",
+        "state": {
+          "disconnected": "Disconnected",
+          "unknown": "Unknown",
+          "idle": "Idle",
+          "run": "Running",
+          "hold": "Paused",
+          "jog": "Moving",
+          "alarm": "Alarm",
+          "door": "Door open",
+          "check": "Check mode",
+          "home": "Homing",
+          "sleep": "Sleeping"
+        }
+      },
+      "progress": {
+        "name": "Progress"
+      },
+      "job": {
+        "name": "Job"
+      },
+      "remaining_time": {
+        "name": "Remaining time"
+      },
+      "queue": {
+        "name": "Jobs waiting"
+      },
+      "last_job": {
+        "name": "Last job",
+        "state": {
+          "completed": "Completed",
+          "interrupted": "Interrupted"
+        }
+      },
+      "last_alarm": {
+        "name": "Last alarm"
+      },
+      "laser_hours": {
+        "name": "Laser hours"
+      },
+      "work_hours": {
+        "name": "Working hours"
+      },
+      "maintenance": {
+        "name": "Maintenance due"
+      },
+      "version": {
+        "name": "Bernie Link version"
+      },
+      "firmware": {
+        "name": "Firmware"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Bernie Link refused the pairing code: type the new one."
+    },
+    "cannot_connect": {
+      "message": "Bernie Link does not answer: {error}"
+    },
+    "command_refused": {
+      "message": "Bernie Link refused: {error}"
+    }
+  },
+  "issues": {
+    "confirm_resume": {
+      "title": "Resume the job on {name}?",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Resume the job on {name}",
+            "description": "The laser will fire again. Check the machine first: lid closed, nothing in the way, someone watching. The request expires after 2 minutes."
+          }
+        },
+        "abort": {
+          "expired": "The resume request is no longer waiting (expired after 2 minutes, or the job was stopped).",
+          "refused": "Bernie Link refused: {error}"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Environnement Python des essais (pytest-homeassistant-custom-component)
+.venv/
+.pytest_cache/
+__pycache__/

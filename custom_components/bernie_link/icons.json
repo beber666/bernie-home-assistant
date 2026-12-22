@@ -1,0 +1,64 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "firing": {
+        "default": "mdi:laser-pointer"
+      }
+    },
+    "button": {
+      "pause": {
+        "default": "mdi:pause"
+      },
+      "resume": {
+        "default": "mdi:play"
+      },
+      "stop": {
+        "default": "mdi:stop"
+      },
+      "home": {
+        "default": "mdi:home-import-outline"
+      },
+      "unlock": {
+        "default": "mdi:lock-open-variant-outline"
+      }
+    },
+    "sensor": {
+      "laser_state": {
+        "default": "mdi:state-machine"
+      },
+      "progress": {
+        "default": "mdi:progress-clock"
+      },
+      "job": {
+        "default": "mdi:file-document-outline"
+      },
+      "remaining_time": {
+        "default": "mdi:timer-sand"
+      },
+      "queue": {
+        "default": "mdi:tray-full"
+      },
+      "last_job": {
+        "default": "mdi:clipboard-check-outline"
+      },
+      "last_alarm": {
+        "default": "mdi:alert-outline"
+      },
+      "laser_hours": {
+        "default": "mdi:counter"
+      },
+      "work_hours": {
+        "default": "mdi:counter"
+      },
+      "maintenance": {
+        "default": "mdi:wrench-clock"
+      },
+      "version": {
+        "default": "mdi:information-outline"
+      },
+      "firmware": {
+        "default": "mdi:chip"
+      }
+    }
+  }
+}
